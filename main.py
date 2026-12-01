@@ -13,7 +13,7 @@ for q in range(32):
   if 0<=x<8 and 0<=y<8:Y[q*4+d]=x*4+(y>>1)
 M=[-1,8,4,8,0,0,0,-1,1,5,5,2,4,7,7,3,6,10,10,7,11,14,14,10,15,16,16,16,0,0,0,-1]
 G=[-6,0,3,-3,0,6,3,-3,0,6,9,3,6,12,9,3,3,9,12,6,3,9,6,0,-3,3,6,0,-3,3,0,-6]
-B=W=K=0;D=0;Q=0;N=[0];T={};Z=[];HS={};L=8000
+B=W=K=0;D=0;Q=0;N=[0];T={};Z=[];HS={};L=14000
 def p(a,b):
  c.request("POST",a,J.dumps(b))
  r=c.getresponse();d=r.read()
@@ -71,7 +71,7 @@ def ev():
    else:s+=g*(100+M[t]);mt+=g*100
  return s+mt*(24-n)//96
 def od(v,w,b,p):
- return sorted(range(len(v)),key=lambda i:(v[i]!=b,-w[i].bit_count(),-HS.get(v[i],0)))
+ return sorted(range(len(v)),key=lambda i:(v[i]!=b,-w[i].bit_count(),-(v[i]>>10&1),-HS.get(v[i],0)))
 def qs(a,b,pl):
  N[0]+=1
  if N[0]>L:raise StopIteration
